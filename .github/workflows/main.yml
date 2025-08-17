@@ -1,0 +1,21 @@
+name: build nextjs Projects
+
+on:
+   push:
+       branches: [main]
+jobs:
+   build-Nextjs-app:
+       runs-on: ubuntu-latest
+       steps:
+         - uses: actions/checkout@v5.0.0
+         - name: Stepup nodejs environment
+           uses: actions/setup-node@v3.9.1
+           with: 
+            node-version: 22.x
+         - name: install dependencies
+           run: npm install
+         - name : Build Nextjs app
+           run: npm build
+         
+         
+       
